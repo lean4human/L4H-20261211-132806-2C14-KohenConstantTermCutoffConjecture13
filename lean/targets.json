@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-132806-2C14-KohenConstantTermCutoffConjecture13",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every Laurent polynomial \\(P\\in\\mathbb Z[X,X^{-1}]\\) in one variable and every prime \\(p\\), Kohen conjectured the following implication.\n\n\\[\\bigl(\\exists n\\in\\mathbb N,\\ p\\mid\\operatorname{ct}(P^n)\\bigr)\\ \\Longrightarrow\\ \\bigl(\\exists n_0\\in\\mathbb N,\\ n_0<p^{\\deg P}\\ \\text{and}\\ p\\mid\\operatorname{ct}(P^{n_0})\\bigr).\\]",
+          "title": "Kohen’s Conjecture 13 on the constant-term cutoff",
+          "value": "The proposed bound would limit the prefix needed to test whether a constant term vanishes modulo a prime. It specifies how the search length would depend on the prime and on the largest absolute exponent."
+        },
+        "zh": {
+          "statement": "对任意单变量整系数 Laurent 多项式 \\(P\\in\\mathbb Z[X,X^{-1}]\\) 和任意素数 \\(p\\)，Kohen 猜测下列蕴含式成立。\n\n\\[\\bigl(\\exists n\\in\\mathbb N,\\ p\\mid\\operatorname{ct}(P^n)\\bigr)\\ \\Longrightarrow\\ \\bigl(\\exists n_0\\in\\mathbb N,\\ n_0<p^{\\deg P}\\ \\land\\ p\\mid\\operatorname{ct}(P^{n_0})\\bigr).\\]",
+          "title": "Kohen 关于常数项截断界的第十三号猜想",
+          "value": "若猜想成立，检查常数项是否曾模素数为零只需检验指定长度的前缀。这个长度只依赖素数和指数绝对值的最大值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nadav Kohen"
+        ],
+        "locator": "Section Four, page nine, Conjecture Thirteen and Proposition Twelve. Notation is in Section One point One, page three.",
+        "path": "README.md",
+        "prior_credit": "Nadav Kohen posed the conjecture in the journal article. The credited Trureturing contributors supplied a counterexample and its Lean refutation in the pinned source.",
+        "revision": "81cc248514dce36710e3fcd7a8ec0559a80aae58",
+        "sha256": "fad71c2eae6bd58fe221fffacf23c477192e1031381394f9b98adc1f63c7f8e9"
+      },
+      "state": "preparing",
+      "target_digest": "2055e285fb962fa8ef57841f9b710e1c7079d76ca54349fef63156c0ca517d0c"
+    }
+  }
 }
