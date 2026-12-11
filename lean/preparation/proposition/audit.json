@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quantifier admits constant polynomials and negative exponents, and primality excludes zero and one as moduli.",
+      "clause": "domain-and-prime",
+      "conclusion": "For every admissible polynomial and prime, the conclusion is governed by the same existential implication.",
+      "definitions": "A Laurent polynomial over the integers has a finite set of integer exponents in one variable, as stipulated by the source.",
+      "dependencies": "The domain and prime predicate come from Mathlib, matching the journal notation and the single-variable restriction.",
+      "hypotheses": "The natural primality predicate imposes exactly the prime requirement placed on the modulus in Proposition Twelve.",
+      "nonvacuity": "The pinned degree-three nonzero witness and the prime two instantiate these outer quantifiers directly.",
+      "quantifiers": "The two outer binders universally quantify the polynomial and the prime candidate before either index is chosen.",
+      "scope_and_credit": "Kohen placed the one-variable restriction in Conjecture Thirteen, which specializes Proposition Twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The premise includes index zero as a candidate, where the constant term of the zeroth power is one.",
+      "clause": "existential-premise",
+      "conclusion": "The assumption of a divisible term leads to a new existence assertion for a witness within the proposed cutoff.",
+      "definitions": "Taking the coefficient at exponent zero of the chosen power gives the integer whose divisibility is tested.",
+      "dependencies": "This clause uses natural powers, Laurent coefficients and integer divisibility from Mathlib.",
+      "hypotheses": "One divisible constant term anywhere in the sequence is enough to trigger the implication.",
+      "nonvacuity": "For the pinned witness the fifteenth power has constant term 665666, so the prime two satisfies the premise.",
+      "quantifiers": "An existential natural index is bound inside the premise for the chosen polynomial and prime.",
+      "scope_and_credit": "The existence premise is inherited verbatim in meaning from Kohen’s Proposition Twelve on page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An index equal to the cutoff is excluded by the strict order. An index of zero is permitted but its constant term is one.",
+      "clause": "strict-cutoff-witness",
+      "conclusion": "The conjunction demands a strictly smaller index and divisibility of the corresponding constant term by the same prime.",
+      "definitions": "The cutoff is the natural power of the same prime with the absolute-exponent degree of the same polynomial.",
+      "dependencies": "The expression uses Mathlib natural order, natural powers, finite support and the same coefficient operation as the premise.",
+      "hypotheses": "This obligation applies to each admissible prime and polynomial for which the existence premise holds.",
+      "nonvacuity": "The degree-three example at prime two has an eligible premise witness and no divisible term at indices below eight.",
+      "quantifiers": "The conclusion binds a fresh natural index after the premise, with both required properties sharing that one witness.",
+      "scope_and_credit": "The proposed prime-power cutoff belongs to Kohen’s Conjecture Thirteen. The later refutation addresses this very cutoff.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero represents the zeroth power and its constant term is one regardless of the polynomial.",
+      "clause": "natural-indices",
+      "conclusion": "The sought index has the same natural-number domain and the additional strict upper bound.",
+      "definitions": "Lean natural numbers are nonnegative, as specified in the manuscript and supported by the paper’s index conventions.",
+      "dependencies": "Natural powers of Laurent polynomials and natural order interpret the indices without an extra coercion.",
+      "hypotheses": "The occurrence hypothesis allows an index anywhere in the natural numbers, with no cutoff attached to it.",
+      "nonvacuity": "The occurrence at index fifteen and the unsuccessful prefix through index seven lie in the stated natural-number domain.",
+      "quantifiers": "The two natural indices have distinct binders, one in the premise and one in the conclusion.",
+      "scope_and_credit": "The index domain comes from the natural indices in Proposition Twelve, read with the conventions on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative exponents may appear in a Laurent power, but the selected coefficient is always at exponent zero.",
+      "clause": "integer-constant-term",
+      "conclusion": "The bounded witness is tested using the same exponent-zero coefficient and the same integer divisor.",
+      "definitions": "The exponent-zero coefficient is an integer, and the natural prime is cast to an integer before testing divisibility.",
+      "dependencies": "LaurentPolynomial.coeff supplies the coefficient function, and integer divisibility supplies the tested relation.",
+      "hypotheses": "Divisibility of that coefficient is the occurrence condition for the original sequence taken modulo the prime.",
+      "nonvacuity": "The pinned declaration evaluates the witness coefficient at index fifteen and rules out divisibility throughout the earlier prefix.",
+      "quantifiers": "The coefficient operation is used on a natural power under each existential binder.",
+      "scope_and_credit": "Kohen’s notation for constant term in subsection One of Section One determines the coefficient used in both clauses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The explicit convention sets the degree of the zero polynomial to zero. A degree of zero gives a strict bound of one.",
+      "clause": "absolute-degree",
+      "conclusion": "The degree is the exponent of the natural prime in the upper bound on the witness index.",
+      "definitions": "Finite support consists of precisely the exponents of nonzero coefficients. The supremum of their natural absolute values is their maximum when support is nonempty.",
+      "dependencies": "Mathlib defines the support, the finite supremum in the natural numbers and absolute value of integer exponents.",
+      "hypotheses": "The occurrence premise is independent of the degree. The degree enters only the proposed bound in the conclusion.",
+      "nonvacuity": "The fixed refutation uses a nonempty support of degree three, so it covers the paper’s formula without relying on the empty-support convention.",
+      "quantifiers": "The degree is determined by the universally chosen polynomial before either existential index is selected.",
+      "scope_and_credit": "Kohen gives the absolute-exponent definition for support in subsection One of Section One. The frozen text spells out the empty case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1970221a9c0b90df683b6923924287ad03ac3f1e34497d95bc72883912de3a95",
+  "repository": "lean4human/L4H-20261211-132806-2C14-KohenConstantTermCutoffConjecture13",
+  "reviewer_operation": "site-review-c7kUNjIpQXROl2nVbQjDYT4U3y0WRhpk9napHS8flxA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete journal conjecture consists of the domain, the prime, the existence premise and the bounded existence conclusion supplied by Proposition Twelve with the specific substitution and one-variable restriction in Conjecture Thirteen. All of these are present in the frozen manuscript and Lean target. The notation section supplies the coefficient and degree meanings. The only explicit boundary convention added is degree zero for the zero polynomial, and the cited disproof uses a nonzero polynomial.",
+  "source_digest": "fad71c2eae6bd58fe221fffacf23c477192e1031381394f9b98adc1f63c7f8e9",
+  "target_id": "proposition"
+}

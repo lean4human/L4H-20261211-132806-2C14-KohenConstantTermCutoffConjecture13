@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every Laurent polynomial \\(P\\in\\mathbb Z[X,X^{-1}]\\) in one variable and every prime \\(p\\), Kohen conjectured the following implication.",
+      "id": "domain-and-prime",
+      "lean_fragment": "∀ (P : LaurentPolynomial ℤ) (p : ℕ), Nat.Prime p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl(\\exists n\\in\\mathbb N,\\ p\\mid\\operatorname{ct}(P^n)\\bigr)\\ \\Longrightarrow\\ ",
+      "id": "existential-premise",
+      "lean_fragment": "(∃ n : ℕ, (p : ℤ) ∣ (P ^ n).coeff 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl(\\exists n_0\\in\\mathbb N,\\ n_0<p^{\\deg P}\\ \\text{and}\\ p\\mid\\operatorname{ct}(P^{n_0})\\bigr)",
+      "id": "strict-cutoff-witness",
+      "lean_fragment": "∃ n₀ : ℕ, n₀ < p ^ (P.coeff.support.sup Int.natAbs) ∧\n      (p : ℤ) ∣ (P ^ n₀).coeff 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The indices \\(n\\) and \\(n_0\\) are nonnegative integers.",
+      "id": "natural-indices",
+      "lean_fragment": "(∃ n : ℕ, (p : ℤ) ∣ (P ^ n).coeff 0) →\n    ∃ n₀ : ℕ, n₀ < p ^ (P.coeff.support.sup Int.natAbs) ∧\n      (p : ℤ) ∣ (P ^ n₀).coeff 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The constant term \\(\\operatorname{ct}(P^n)=[X^0]P^n\\) is the coefficient of exponent zero, and divisibility is over \\(\\mathbb Z\\).",
+      "id": "integer-constant-term",
+      "lean_fragment": "(∃ n : ℕ, (p : ℤ) ∣ (P ^ n).coeff 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The degree \\(\\deg P\\) is the largest absolute value of an exponent with a nonzero coefficient, with degree zero for the zero polynomial.",
+      "id": "absolute-degree",
+      "lean_fragment": "p ^ (P.coeff.support.sup Int.natAbs)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-81cc248514dce36710e3fcd7a8ec0559a80aae58",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition states the single-variable conjecture with a strict bound on the index of a divisible term. It makes the natural index convention and the degree of the zero polynomial explicit.",
+      "credit": "Nadav Kohen proposed the conjecture in his 2026 Journal of Integer Sequences article. The credited Trureturing contributors supplied a counterexample and formalized its refutation in the cited fixed revision.",
+      "motivation": "A finite cutoff makes it possible to decide from an initial segment whether any power of a Laurent polynomial has constant term divisible by a given prime. Kohen proposed an explicit cutoff determined by that prime and the largest absolute exponent.",
+      "statement": "For every Laurent polynomial \\(P\\in\\mathbb Z[X,X^{-1}]\\) in one variable and every prime \\(p\\), Kohen conjectured the following implication.\n\n\\[\\bigl(\\exists n\\in\\mathbb N,\\ p\\mid\\operatorname{ct}(P^n)\\bigr)\\ \\Longrightarrow\\ \\bigl(\\exists n_0\\in\\mathbb N,\\ n_0<p^{\\deg P}\\ \\text{and}\\ p\\mid\\operatorname{ct}(P^{n_0})\\bigr).\\]",
+      "title": "Kohen’s Conjecture 13 on the constant-term cutoff"
+    },
+    "zh": {
+      "contribution": "登记命题保留了单变量限制和对整除见证下标的严格上界，并明确下标取遍非负整数，零多项式的次数取零。",
+      "credit": "Nadav Kohen 在二〇二六年发表于 Journal of Integer Sequences 的论文中提出猜想。所引固定版本中的反例和 Lean 反证由 Trureturing 贡献者提供。",
+      "motivation": "有限截断界让人只需检查一段前缀，就能判断 Laurent 多项式是否有某次幂的常数项可被给定素数整除。Kohen 给出了由该素数和指数绝对值最大值决定的候选截断界。",
+      "statement": "对任意单变量整系数 Laurent 多项式 \\(P\\in\\mathbb Z[X,X^{-1}]\\) 和任意素数 \\(p\\)，Kohen 猜测下列蕴含式成立。\n\n\\[\\bigl(\\exists n\\in\\mathbb N,\\ p\\mid\\operatorname{ct}(P^n)\\bigr)\\ \\Longrightarrow\\ \\bigl(\\exists n_0\\in\\mathbb N,\\ n_0<p^{\\deg P}\\ \\land\\ p\\mid\\operatorname{ct}(P^{n_0})\\bigr).\\]",
+      "title": "Kohen 关于常数项截断界的第十三号猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-132806-2C14-KohenConstantTermCutoffConjecture13",
+  "review_scope": {
+    "boundary_cases": "Index zero gives constant term one, so no prime divides it. The frozen convention assigns degree zero to empty support. At degree zero the proposed strict bound is one, with zero as its sole candidate index.",
+    "correspondence": {
+      "conclusion": "The conclusion requires a nonnegative witness whose index is strictly below the prime raised to the degree and whose power has a constant term divisible by the same prime.",
+      "correspondence": "Lean represents the constant term by the coefficient at exponent zero and uses natural primality with integer divisibility. Both existential indices and the strict inequality follow Proposition Twelve as specialized by the conjecture.",
+      "definitions": "Section One, subsection One, fixes integer Laurent coefficients, the exponent-zero constant term and the maximum absolute exponent. Empty support is assigned degree zero in the frozen formalization.",
+      "hypotheses": "For any single-variable integer Laurent polynomial and any prime, some nonnegative power must have constant term divisible by that prime.",
+      "reviewer": "site-review-c7kUNjIpQXROl2nVbQjDYT4U3y0WRhpk9napHS8flxA",
+      "scope": "The registered assertion is the complete journal Conjecture Thirteen. The existence of a finite bound in Proposition Twelve and the recurrence question on page twelve have separate conclusions.",
+      "source_statement": "Conjecture Thirteen on page nine specializes the implication in Proposition Twelve to the proposed explicit cutoff and to one variable."
+    },
+    "dependencies": "The target uses Mathlib for Laurent polynomials, finite support, absolute value on integer exponents, primality and integer divisibility. The cited Trureturing theorem is the separate proof of the negation.",
+    "domains": "One-variable Laurent polynomials use integer coefficients and integer exponents. The prime, degree and both power indices are natural numbers while divisibility is over the integers.",
+    "nonvacuity": "The pinned refutation uses a nonzero degree-three Laurent polynomial and the prime two. Its constant term at index fifteen is divisible by two, and every index below eight fails the divisibility test.",
+    "preparer": "site-publication-81cc248514dce36710e3fcd7a8ec0559a80aae58",
+    "reviewer": "site-review-c7kUNjIpQXROl2nVbQjDYT4U3y0WRhpk9napHS8flxA",
+    "source_sha256": "fad71c2eae6bd58fe221fffacf23c477192e1031381394f9b98adc1f63c7f8e9",
+    "target_digest": "2055e285fb962fa8ef57841f9b710e1c7079d76ca54349fef63156c0ca517d0c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nadav Kohen"
+    ],
+    "locator": "Section Four, page nine, Conjecture Thirteen and Proposition Twelve. Notation is in Section One point One, page three.",
+    "path": "README.md",
+    "prior_credit": "Nadav Kohen posed the conjecture in the journal article. The credited Trureturing contributors supplied a counterexample and its Lean refutation in the pinned source.",
+    "revision": "81cc248514dce36710e3fcd7a8ec0559a80aae58",
+    "sha256": "fad71c2eae6bd58fe221fffacf23c477192e1031381394f9b98adc1f63c7f8e9"
+  },
+  "source_digest": "fad71c2eae6bd58fe221fffacf23c477192e1031381394f9b98adc1f63c7f8e9",
+  "sources": {
+    "README.md": {
+      "sha256": "fad71c2eae6bd58fe221fffacf23c477192e1031381394f9b98adc1f63c7f8e9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (P : LaurentPolynomial ℤ) (p : ℕ), Nat.Prime p →\n    (∃ n : ℕ, (p : ℤ) ∣ (P ^ n).coeff 0) →\n    ∃ n₀ : ℕ, n₀ < p ^ (P.coeff.support.sup Int.natAbs) ∧\n      (p : ℤ) ∣ (P ^ n₀).coeff 0\n",
+    "state": "preparing",
+    "target_digest": "2055e285fb962fa8ef57841f9b710e1c7079d76ca54349fef63156c0ca517d0c"
+  },
+  "target_id": "proposition"
+}
