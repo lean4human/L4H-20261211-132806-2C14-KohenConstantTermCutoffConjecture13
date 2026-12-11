@@ -24,6 +24,30 @@
           "value": "若猜想成立，检查常数项是否曾模素数为零只需检验指定长度的前缀。这个长度只依赖素数和指数绝对值的最大值。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero gives constant term one, so no prime divides it. The frozen convention assigns degree zero to empty support. At degree zero the proposed strict bound is one, with zero as its sole candidate index.",
+        "correspondence": {
+          "conclusion": "The conclusion requires a nonnegative witness whose index is strictly below the prime raised to the degree and whose power has a constant term divisible by the same prime.",
+          "correspondence": "Lean represents the constant term by the coefficient at exponent zero and uses natural primality with integer divisibility. Both existential indices and the strict inequality follow Proposition Twelve as specialized by the conjecture.",
+          "definitions": "Section One, subsection One, fixes integer Laurent coefficients, the exponent-zero constant term and the maximum absolute exponent. Empty support is assigned degree zero in the frozen formalization.",
+          "hypotheses": "For any single-variable integer Laurent polynomial and any prime, some nonnegative power must have constant term divisible by that prime.",
+          "reviewer": "site-review-c7kUNjIpQXROl2nVbQjDYT4U3y0WRhpk9napHS8flxA",
+          "scope": "The registered assertion is the complete journal Conjecture Thirteen. The existence of a finite bound in Proposition Twelve and the recurrence question on page twelve have separate conclusions.",
+          "source_statement": "Conjecture Thirteen on page nine specializes the implication in Proposition Twelve to the proposed explicit cutoff and to one variable."
+        },
+        "dependencies": "The target uses Mathlib for Laurent polynomials, finite support, absolute value on integer exponents, primality and integer divisibility. The cited Trureturing theorem is the separate proof of the negation.",
+        "domains": "One-variable Laurent polynomials use integer coefficients and integer exponents. The prime, degree and both power indices are natural numbers while divisibility is over the integers.",
+        "evidence": {
+          "audit_sha256": "d8f9863299c219940471c46e6927e7a75f653f9bbede8f695b8d3df253f15b0f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1970221a9c0b90df683b6923924287ad03ac3f1e34497d95bc72883912de3a95"
+        },
+        "nonvacuity": "The pinned refutation uses a nonzero degree-three Laurent polynomial and the prime two. Its constant term at index fifteen is divisible by two, and every index below eight fails the divisibility test.",
+        "preparer": "site-publication-81cc248514dce36710e3fcd7a8ec0559a80aae58",
+        "reviewer": "site-review-c7kUNjIpQXROl2nVbQjDYT4U3y0WRhpk9napHS8flxA",
+        "source_sha256": "fad71c2eae6bd58fe221fffacf23c477192e1031381394f9b98adc1f63c7f8e9",
+        "target_digest": "2055e285fb962fa8ef57841f9b710e1c7079d76ca54349fef63156c0ca517d0c"
+      },
       "source": {
         "authors": [
           "Nadav Kohen"
@@ -34,7 +58,7 @@
         "revision": "81cc248514dce36710e3fcd7a8ec0559a80aae58",
         "sha256": "fad71c2eae6bd58fe221fffacf23c477192e1031381394f9b98adc1f63c7f8e9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2055e285fb962fa8ef57841f9b710e1c7079d76ca54349fef63156c0ca517d0c"
     }
   }
